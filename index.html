@@ -29,7 +29,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" media="print" data-fonts-async>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<script src="js/fonts.js?v=20261207"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,7 +74,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="css/styles.css?v=20261126b">
+<link rel="stylesheet" href="css/styles.css?v=20261207f">
 <link rel="stylesheet" href="css/lupita-carta.css?v=20261125b">
 <link rel="stylesheet" href="css/lupita-horarios.css?v=20261125b">
 </head>
@@ -206,11 +209,7 @@
 </section>
 
 <!-- ═══ SEPARADOR CHILE × MÉXICO ═══ -->
-<div class="separator separator--flags" aria-hidden="true">
-  <div class="separator__line separator__line--chile"></div>
-  <div class="separator__icon reveal-up">🌶️</div>
-  <div class="separator__line separator__line--mexico"></div>
-</div>
+<div class="separator reveal-up" aria-hidden="true"></div>
 
 <!-- ═══ 2. PRODUCTOS DESTACADOS ═══ -->
 <section class="section section--featured" id="destacados">
@@ -466,7 +465,7 @@
       <a href="#mexicana" class="antojo-card reveal-up">
         <span class="antojo-card__emoji">🌮</span>
         <span class="antojo-card__name">Cocina Mexicana</span>
-        <span class="antojo-card__count">16 opciones</span>
+        <span class="antojo-card__count">14 opciones</span>
       </a>
       <a href="#hamburguesas" class="antojo-card reveal-up">
         <span class="antojo-card__emoji">🍔</span>
@@ -545,11 +544,7 @@
   </div>
 </section>
 
-<div class="separator separator--custom" aria-hidden="true">
-  <div class="separator__line"></div>
-  <div class="separator__icon reveal-up">🌮</div>
-  <div class="separator__line"></div>
-</div>
+<div class="separator reveal-up" aria-hidden="true"></div>
 
 <!-- ═══ 5. RESERVAS Y EVENTOS ═══ -->
 <section class="section section--reservations" id="reservas">
@@ -745,7 +740,7 @@
 <li><strong>Tacos al Pastor</strong> — $6.490. 2 unidades. Carne de cochinito macerada con un toque de ají. Lechuga, guacamole, cebolla morada y cilantro.</li>
 <li><strong>Súper Burrito de Carne</strong> — $6.290. Tortilla de trigo normal, carne, arroz Lupita (verde y sabroso), frijoles, lechuga, salsa verde y guacamole. Acompañado de papas fritas o nachos.</li>
 <li><strong>Burrito Lupita</strong> — $6.690. Tortilla de trigo normal, pollo, arroz Lupita (verde y sabroso) queso, frijoles, lechuga, salsa verde y guacamole. Acompañado de papas fritas o nachos.</li>
-<li><strong>Burrito El Facu</strong> — $6.690. Tortilla de trigo normal, carne mechada, arroz Lupita, cebolla caramelizada, frijoles, queso cheddar y papas fritas. Acompañado de papas fritas o nachos.</li>
+<li><strong>Burrito El Facu</strong> — $6.690. Tortilla de trigo normal, carne mechada, arroz Lupita, cebolla caramelizada, frijoles y queso cheddar. Acompañado de papas fritas o nachos.</li>
 <li><strong>Chilaquiles</strong> — $6.690. Tortilla de trigo, pino de carne con frijoles negros, pico de gallo, queso rallado y huevo frito.</li>
 <li><strong>Enchilada de Pollo</strong> — $7.490. Pollo desmenuzado, pimientos rojos, un toque de ajo y queso, envuelto en tortilla de trigo. Acompañado de lechuga, pico de gallo, queso rallado y guacamole.</li>
 <li><strong>Quesadilla de Pollo</strong> — $6.990. Tortilla de trigo normal, pollo, cebolla finamente picada y queso. Acompañado de guacamole, pico de gallo y sour cream.</li>
@@ -950,25 +945,33 @@
 </section>
 
 <!-- ═══ 7. FRANJA DE CONFIANZA ═══ -->
-<div class="trust-strip">
-  <div class="shell trust-strip__inner">
-    <div class="trust-item">
-      <span class="trust-item__num counter" data-target="20">0</span><span class="trust-item__plus">+</span>
-      <span class="trust-item__label">Años de experiencia gastronómica</span>
-    </div>
-    <div class="trust-item">
-      <span class="trust-item__num counter" data-target="126">0</span><span class="trust-item__plus">+</span>
-      <span class="trust-item__label">Sabores para descubrir</span>
-    </div>
-    <div class="trust-item">
-      <span class="trust-item__num counter" data-target="10">0</span>
-      <span class="trust-item__label">Categorías</span>
-    </div>
-    <div class="trust-item">
-      <span class="trust-item__num">4.8</span>
-      <span class="trust-item__stars">★★★★★</span>
-      <span class="trust-item__label">En Google</span>
-      <a class="trust-item__link" href="https://maps.app.goo.gl/sPjfUB7scwAEMmuQ7" target="_blank" rel="noopener noreferrer">Valóranos en Google</a>
+<div class="trust-strip" id="trust-strip">
+  <span class="trust-strip__glow" aria-hidden="true"></span>
+  <div class="shell">
+    <span class="eyebrow trust-strip__eyebrow">La casa en números</span>
+    <div class="trust-strip__inner">
+      <div class="trust-item" style="--i:0">
+        <span class="trust-item__badge"><svg class="trust-item__ring" viewBox="0 0 80 80" aria-hidden="true"><circle class="trust-item__ring-bg" cx="40" cy="40" r="36"/><circle class="trust-item__ring-fx" cx="40" cy="40" r="36" pathLength="100"/></svg><svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+        <span class="trust-item__value"><span class="trust-item__num counter" data-target="20">20</span><span class="trust-item__plus">+</span></span>
+        <span class="trust-item__label">Años de experiencia gastronómica</span>
+      </div>
+      <div class="trust-item" style="--i:1">
+        <span class="trust-item__badge"><svg class="trust-item__ring" viewBox="0 0 80 80" aria-hidden="true"><circle class="trust-item__ring-bg" cx="40" cy="40" r="36"/><circle class="trust-item__ring-fx" cx="40" cy="40" r="36" pathLength="100"/></svg><svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3Zm0 0v7"/></svg></span>
+        <span class="trust-item__value"><span class="trust-item__num counter" data-target="126">126</span><span class="trust-item__plus">+</span></span>
+        <span class="trust-item__label">Sabores para descubrir</span>
+      </div>
+      <div class="trust-item" style="--i:2">
+        <span class="trust-item__badge"><svg class="trust-item__ring" viewBox="0 0 80 80" aria-hidden="true"><circle class="trust-item__ring-bg" cx="40" cy="40" r="36"/><circle class="trust-item__ring-fx" cx="40" cy="40" r="36" pathLength="100"/></svg><svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg></span>
+        <span class="trust-item__value"><span class="trust-item__num counter" data-target="10">10</span></span>
+        <span class="trust-item__label">Categorías</span>
+      </div>
+      <div class="trust-item trust-item--google" style="--i:3">
+        <span class="trust-item__badge"><svg class="trust-item__ring" viewBox="0 0 80 80" aria-hidden="true"><circle class="trust-item__ring-bg" cx="40" cy="40" r="36"/><circle class="trust-item__ring-fx" cx="40" cy="40" r="36" pathLength="100"/></svg><svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="trust-item__value"><span class="trust-item__num counter" data-target="4.8" data-decimals="1">4.8</span></span>
+        <span class="trust-item__stars" role="img" aria-label="5 estrellas"><span style="--s:0">★</span><span style="--s:1">★</span><span style="--s:2">★</span><span style="--s:3">★</span><span style="--s:4">★</span></span>
+        <span class="trust-item__label">En Google</span>
+        <a class="trust-item__link" href="https://maps.app.goo.gl/sPjfUB7scwAEMmuQ7" target="_blank" rel="noopener noreferrer">Valóranos en Google <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
 </div>
@@ -1240,7 +1243,7 @@
 <!-- ═══ SCRIPTS ═══ -->
 <script defer src="lib/gsap.min.js?v=20260819"></script>
 <script defer src="lib/ScrollTrigger.min.js?v=20260819"></script>
-<script defer src="js/main.js?v=20261126b"></script>
+<script defer src="js/main.js?v=20261207c"></script>
 <script defer src="js/horarios-reloj.js?v=20261023-2"></script>
 </body>
 </html>

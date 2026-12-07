@@ -120,7 +120,7 @@
     {id:124,catId:"mexicana",name:"Tacos al Pastor",price:6490,desc:"2 unidades. Carne de cochinito macerada con un toque de ají. Lechuga, guacamole, cebolla morada y cilantro.",badges:[]},
     {id:36,catId:"mexicana",name:"Súper Burrito de Carne",price:6290,desc:"Tortilla de trigo normal, carne, arroz Lupita (verde y sabroso), frijoles, lechuga, salsa verde y guacamole. Acompañado de papas fritas o nachos.",badges:[],variants:{title:"Acompañamiento",required:true,options:[{label:"Papas"},{label:"Nachos"}]}},
     {id:37,catId:"mexicana",name:"Burrito Lupita",price:6690,desc:"Tortilla de trigo normal, pollo, arroz Lupita (verde y sabroso) queso, frijoles, lechuga, salsa verde y guacamole. Acompañado de papas fritas o nachos.",badges:[],variants:{title:"Acompañamiento",required:true,options:[{label:"Papas"},{label:"Nachos"}]}},
-    {id:38,catId:"mexicana",name:"Burrito El Facu",price:6690,desc:"Tortilla de trigo normal, carne mechada, arroz Lupita, cebolla caramelizada, frijoles, queso cheddar y papas fritas. Acompañado de papas fritas o nachos.",badges:[],variants:{title:"Acompañamiento",required:true,options:[{label:"Papas"},{label:"Nachos"}]}},
+    {id:38,catId:"mexicana",name:"Burrito El Facu",price:6690,desc:"Tortilla de trigo normal, carne mechada, arroz Lupita, cebolla caramelizada, frijoles y queso cheddar. Acompañado de papas fritas o nachos.",badges:[],variants:{title:"Acompañamiento",required:true,options:[{label:"Papas"},{label:"Nachos"}]}},
     {id:39,catId:"mexicana",name:"Chilaquiles",price:6690,desc:"Tortilla de trigo, pino de carne con frijoles negros, pico de gallo, queso rallado y huevo frito.",badges:[],variants:{title:"Elige salsa",required:true,options:[{label:"Salsa roja"},{label:"Salsa verde"}]}},
     {id:40,catId:"mexicana",name:"Enchilada de Pollo",price:7490,desc:"Pollo desmenuzado, pimientos rojos, un toque de ajo y queso, envuelto en tortilla de trigo. Acompañado de lechuga, pico de gallo, queso rallado y guacamole.",badges:[]},
     {id:41,catId:"mexicana",name:"Quesadilla de Pollo",price:6990,desc:"Tortilla de trigo normal, pollo, cebolla finamente picada y queso. Acompañado de guacamole, pico de gallo y sour cream.",badges:[]},
@@ -448,6 +448,14 @@
     });
 
     container.innerHTML = html;
+
+    // Conteo de las tarjetas "Explora por antojo": siempre coincide con lo que muestra la carta
+    $$('.antojo-card').forEach(function (card) {
+      var sec = document.getElementById((card.getAttribute('href') || '').replace('#', ''));
+      var n = sec ? sec.querySelectorAll('.product-card').length : 0;
+      var out = card.querySelector('.antojo-card__count');
+      if (out && n) out.textContent = n + (n === 1 ? ' opción' : ' opciones');
+    });
 
     // Wire add buttons
     $$('[data-add]').forEach(function (btn) {
@@ -1679,36 +1687,41 @@
     }, 6000);
   }
 
-  /* ═══ ANIMATED COUNTERS ═══ */
+  /* ═══ "LA CASA EN NÚMEROS": entrada escalonada + contadores ═══ */
   function initCounters() {
+    var strip = $('#trust-strip');
     var counters = $$('.counter');
-    if (!counters.length) return;
+    if (!strip || !counters.length) return;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Sin JS (o con movimiento reducido) queda el valor real escrito en el HTML
+    if (reduced || typeof IntersectionObserver === 'undefined') { strip.classList.add('is-in'); return; }
+
+    counters.forEach(function (el) { el.textContent = (0).toFixed(parseInt(el.dataset.decimals || '0', 10)); });
+    strip.classList.add('is-armed');
+
+    function run(el, delay) {
+      var target = parseFloat(el.dataset.target);
+      var dec = parseInt(el.dataset.decimals || '0', 10);
+      var duration = 2200;
+      var t0 = null;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / duration, 1);
+        var eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p); // easeOutExpo
+        el.textContent = (target * eased).toFixed(dec);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = target.toFixed(dec);
+      }
+      setTimeout(function () { requestAnimationFrame(step); }, delay);
+    }
 
     var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var el = entry.target;
-          var target = parseInt(el.dataset.target);
-          var duration = 2000;
-          var start = 0;
-          var startTime = null;
-
-          function step(timestamp) {
-            if (!startTime) startTime = timestamp;
-            var progress = Math.min((timestamp - startTime) / duration, 1);
-            var val = Math.floor(progress * target);
-            el.textContent = val;
-            if (progress < 1) requestAnimationFrame(step);
-            else el.textContent = target;
-          }
-
-          requestAnimationFrame(step);
-          observer.unobserve(el);
-        }
-      });
-    }, { threshold: 0.05 });
-
-    counters.forEach(function (el) { observer.observe(el); });
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      strip.classList.add('is-in');
+      counters.forEach(function (el, i) { run(el, 300 + i * 140); });
+    }, { threshold: 0.3 });
+    observer.observe(strip);
   }
 
   /* ═══ OPEN STATUS ═══ */
@@ -1771,11 +1784,6 @@
           }
         }
       );
-    });
-
-    // Separator lines: render at full width, no scroll-triggered animation
-    safe(function () {
-      gsap.set('.separator__line', { scaleX: 1 });
     });
   }
 

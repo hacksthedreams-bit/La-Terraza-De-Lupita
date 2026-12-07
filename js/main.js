@@ -1724,6 +1724,26 @@
     observer.observe(strip);
   }
 
+  /* ═══ SECCIONES CON ENTRADA ESCALONADA (.flow): pasos, ubicación y llamado final ═══ */
+  function initFlow() {
+    var sections = $$('.flow');
+    if (!sections.length) return;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof IntersectionObserver === 'undefined') {
+      sections.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    sections.forEach(function (el) { el.classList.add('is-armed'); });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
+    sections.forEach(function (el) { observer.observe(el); });
+  }
+
   /* ═══ OPEN STATUS ═══ */
   function initOpenStatus() {
     var statusEl = $('#open-status');
@@ -1809,6 +1829,7 @@
     safe(initCategoryNav);
     safe(initReveal);
     safe(initCounters);
+    safe(initFlow);
     safe(initOpenStatus);
     safe(initReservations);
     safe(initGallery);

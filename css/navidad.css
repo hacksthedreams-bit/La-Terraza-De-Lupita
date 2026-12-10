@@ -43,7 +43,8 @@
 .navidad .site-footer::before{background:linear-gradient(90deg,transparent,#c8102e,#e8b84a,#1f8a4c,transparent)}
 
 /* ── Saludo bajo el logo ── */
-.nav-pill{
+.nav-pill{display:none}
+.navidad .nav-pill{
   display:inline-flex;align-items:center;gap:12px;margin:18px 0 18px;padding:8px 20px;
   border-radius:999px;border:1px solid rgba(232,184,74,.6);
   background:linear-gradient(90deg,rgba(200,16,46,.26),rgba(31,138,76,.26));
@@ -87,7 +88,7 @@
 .navidad .step-card{border-color:rgba(232,184,74,.3)}
 
 @media (max-width:540px){
-  .nav-pill{font-size:.7rem;padding:7px 16px;letter-spacing:.14em}
+  .navidad .nav-pill{font-size:.75rem;padding:7px 16px;letter-spacing:.12em}
 }
 @media (prefers-reduced-motion:reduce){
   .navidad .hero::after,.navidad .section--cta::after{animation:none}

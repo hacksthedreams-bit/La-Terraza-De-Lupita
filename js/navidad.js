@@ -30,14 +30,6 @@
   root.classList.add('navidad');
 
   function textos() {
-    // Saludo bajo el logo
-    var tagline = document.querySelector('.hero__tagline');
-    if (tagline && !document.querySelector('.nav-pill')) {
-      var pill = document.createElement('p');
-      pill.className = 'nav-pill';
-      pill.innerHTML = '<span aria-hidden="true">✦</span> Felices Fiestas <span aria-hidden="true">✦</span>';
-      tagline.parentNode.insertBefore(pill, tagline);
-    }
     // Pantalla de bienvenida
     var sub = document.querySelector('.splash__sub');
     if (sub) sub.textContent = 'Felices Fiestas · by Mister Mechada';

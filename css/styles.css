@@ -1975,3 +1975,8 @@ body.hero-in-view .wa-float{opacity:0;visibility:hidden;transform:scale(.7);poin
   .gallery-item__cap b{font-size:.82rem}
 }
 @media (prefers-reduced-motion:reduce){.gallery-item.is-new{animation:none}}
+
+/* iOS hace zoom al enfocar campos con texto menor a 16 px: en móvil todos los campos van a 16 px */
+@media (max-width:900px){
+  .search-field input,.form-field input,.form-field select,.form-field textarea,.fulfillment-detail select,.fulfillment-detail input[type="text"],.notes-field textarea{font-size:16px}
+}

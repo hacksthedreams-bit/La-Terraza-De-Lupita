@@ -498,9 +498,9 @@
     renderCart();
   }
 
-  /* ── Persistencia: el pedido sobrevive a recargar la página (se guarda solo en este navegador, 24 h) ── */
+  /* ── Persistencia: el pedido sobrevive a recargar la página (se guarda solo en este navegador, 12 h) ── */
   var CART_STORAGE_KEY = 'lupita_cart_v1';
-  var CART_TTL_MS = 24 * 60 * 60 * 1000;
+  var CART_TTL_MS = 12 * 60 * 60 * 1000;
 
   function saveCart() {
     try {
@@ -1461,6 +1461,8 @@
     var toast = $('#toast');
     if (!toast) return;
     toast.textContent = msg;
+    // Con el carrito o una selección abierta, el aviso va arriba para no taparle los botones
+    toast.classList.toggle('toast--top', !!document.querySelector('.bottom-sheet.open'));
     toast.classList.add('show');
     clearTimeout(toastTimeout);
     toastTimeout = setTimeout(function () { toast.classList.remove('show'); }, 2200);
@@ -1584,15 +1586,13 @@
     var dismiss = function () { splash.classList.add('done'); };
     // Se retira en cuanto la página terminó de cargar, pero se deja un mínimo de 0,7 s desde que
     // empezó la visita para que la marca alcance a verse (antes cubría el contenido 2,2 s siempre).
+    // Se retira en cuanto la carta ya está armada (DOM listo), sin esperar a que terminen de bajar todas las
+    // fotos: con señal lenta el visitante ya puede ver y pedir (antes esperaba al evento "load", hasta 3 s).
     var MIN_MS = 700;
-    var whenLoaded = function () {
-      var elapsed = window.performance && performance.now ? performance.now() : MIN_MS;
-      setTimeout(dismiss, Math.max(0, MIN_MS - elapsed));
-    };
-    if (document.readyState === 'complete') whenLoaded();
-    else window.addEventListener('load', whenLoaded, { once: true });
-    // Respaldo por si algún recurso externo tarda demasiado en cargar.
-    setTimeout(dismiss, 3000);
+    var elapsed = window.performance && performance.now ? performance.now() : MIN_MS;
+    setTimeout(dismiss, Math.max(0, MIN_MS - elapsed));
+    // Respaldo
+    setTimeout(dismiss, 1500);
   }
 
   /* ═══ HAMBURGER ═══ */
@@ -1776,35 +1776,23 @@
   }
 
   /* ═══ GSAP ANIMATIONS ═══ */
+  /* Pista de "desliza": el carrusel de favoritos se mueve 40 px y vuelve, una sola vez, al llegar a la sección.
+     (Antes usaba GSAP + ScrollTrigger, ~115 KB solo para esto; ahora es la API nativa de animaciones.) */
   function initGSAP() {
-    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Check reduced motion
-    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    // Showcase horizontal scroll hint
-    safe(function () {
-      var track = document.querySelector('.showcase__track');
-      if (!track) return;
-      gsap.fromTo(track,
-        { x: 0 },
-        {
-          x: -40,
-          duration: 1.5,
-          ease: 'power2.inOut',
-          yoyo: true,
-          repeat: 1,
-          delay: 2,
-          scrollTrigger: {
-            trigger: '.section--featured',
-            start: 'top 80%',
-            once: true
-          }
-        }
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') return;
+    var track = document.querySelector('.showcase__track');
+    var section = document.querySelector('.section--featured');
+    if (!track || !section || !track.animate) return;
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      track.animate(
+        [{ transform: 'translateX(0)' }, { transform: 'translateX(-40px)' }, { transform: 'translateX(0)' }],
+        { duration: 3000, delay: 2000, easing: 'ease-in-out' }
       );
-    });
+    }, { rootMargin: '0px 0px -20% 0px' });
+    io.observe(section);
   }
 
   /* Mientras el hero está a la vista se oculta el botón flotante de WhatsApp (el hero ya tiene "Pedir ahora"). */

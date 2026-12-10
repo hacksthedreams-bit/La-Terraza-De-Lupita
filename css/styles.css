@@ -180,8 +180,9 @@ body.cursor-visible .cursor{opacity:1}
 }
 .brand-lockup img{height:54px;width:auto;object-fit:contain;filter:drop-shadow(0 3px 10px rgba(0,0,0,.5))}
 .brand-lockup__divider{width:1px;height:36px;background:rgba(242,235,218,.25)}
-.header-nav{display:flex;gap:24px}
+.header-nav{display:flex;gap:16px}
 .header-nav a{
+  display:inline-flex;align-items:center;min-height:32px;padding:0 8px;
   font-size:.82rem;font-weight:500;
   color:var(--cream-soft);
   transition:color .2s;
@@ -190,7 +191,7 @@ body.cursor-visible .cursor{opacity:1}
 .header-nav a:hover{color:var(--cream)}
 .header-nav a::after{
   content:'';position:absolute;
-  bottom:-4px;left:0;right:0;
+  bottom:3px;left:8px;right:8px;
   height:1.5px;background:var(--gold);
   transform:scaleX(0);transform-origin:right;
   transition:transform .3s;
@@ -1715,6 +1716,8 @@ body.hero-in-view .wa-float{opacity:0;visibility:hidden;transform:scale(.7);poin
   box-shadow:var(--shadow-md);
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast--top{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-20px)}
+.toast--top.show{transform:translateX(-50%) translateY(0)}
 
 /* ═══ REVEAL ANIMATION BASE ═══ */
 .reveal-up{

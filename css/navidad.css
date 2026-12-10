@@ -1,0 +1,95 @@
+/* ═══════════════════════════════════════════════════════════════
+   VERSIÓN NAVIDEÑA — solo se aplica con <html class="navidad">
+   (js/navidad.js la enciende del 1 de diciembre al 6 de enero, hora de Chile).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Guirnalda: los banderines pasan a rojo, verde y dorado, con luces de colores ── */
+.navidad .hero__garland,
+.navidad .separator::before,
+.navidad .final-cta::before{background-image:url('../assets/decor/navidad-guirnalda.svg')}
+
+/* ── Fondos con calidez navideña (rojo y verde sutiles junto al dorado) ── */
+.navidad .hero{
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 30%,rgba(200,16,46,.17),transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 85%,rgba(31,138,76,.11),transparent 70%),
+    var(--bg);
+}
+.navidad .trust-strip__glow{
+  background:
+    radial-gradient(ellipse 45% 55% at 20% 40%,rgba(200,16,46,.17),transparent 70%),
+    radial-gradient(ellipse 45% 55% at 82% 55%,rgba(31,138,76,.15),transparent 70%),
+    radial-gradient(ellipse 30% 40% at 50% 0%,rgba(232,184,74,.11),transparent 70%);
+}
+.navidad .section--steps{
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 0%,rgba(31,138,76,.13),transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 100%,rgba(200,16,46,.10),transparent 70%),
+    var(--bg);
+}
+.navidad .section--cta{
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 100%,rgba(200,16,46,.17),transparent 70%),
+    radial-gradient(ellipse 40% 60% at 8% 0%,rgba(31,138,76,.15),transparent 70%),
+    var(--bg-section);
+}
+.navidad .final-cta{
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%,rgba(200,16,46,.24),transparent 70%) padding-box,
+    linear-gradient(#1c1511,#120e0c) padding-box,
+    linear-gradient(115deg,#8a0f23,#e8b84a,#1f8a4c,#c8102e,#e8b84a,#1f8a4c,#8a0f23) border-box;
+  background-size:auto,auto,300% 100%;
+}
+.navidad .site-footer::before{background:linear-gradient(90deg,transparent,#c8102e,#e8b84a,#1f8a4c,transparent)}
+
+/* ── Saludo bajo el logo ── */
+.nav-pill{
+  display:inline-flex;align-items:center;gap:12px;margin:18px 0 18px;padding:8px 20px;
+  border-radius:999px;border:1px solid rgba(232,184,74,.6);
+  background:linear-gradient(90deg,rgba(200,16,46,.26),rgba(31,138,76,.26));
+  color:#f7e6b4;font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  box-shadow:0 0 26px rgba(232,184,74,.2),inset 0 1px 0 rgba(255,236,200,.12);
+  animation:navPillIn .9s cubic-bezier(.22,1,.36,1) .2s backwards;
+}
+.nav-pill span{color:#e8b84a;font-size:.9em;animation:navTwinkle 2.4s ease-in-out infinite alternate}
+.nav-pill span:last-child{animation-delay:1.2s;color:#7be3a4}
+@keyframes navPillIn{from{opacity:0;transform:translateY(-12px) scale(.94)}}
+@keyframes navTwinkle{from{opacity:.45;transform:scale(.85)}to{opacity:1;transform:scale(1.25)}}
+
+/* ── Nieve suave en la portada y en el llamado final ──
+   Tres capas con tamaño y velocidad distintos (copos lejanos pequeños y lentos, cercanos más rápidos). */
+.navidad .hero::after,
+.navidad .section--cta::after{
+  content:'';position:absolute;inset:0;z-index:3;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 12% 18%,rgba(255,255,255,.9) 0 2.4px,transparent 3.6px),
+    radial-gradient(circle at 58% 64%,rgba(255,255,255,.85) 0 2.2px,transparent 3.4px),
+    radial-gradient(circle at 86% 36%,rgba(255,255,255,.9) 0 2.6px,transparent 3.8px),
+    radial-gradient(circle at 30% 70%,rgba(255,255,255,.75) 0 1.7px,transparent 2.8px),
+    radial-gradient(circle at 72% 12%,rgba(255,255,255,.8) 0 1.6px,transparent 2.6px),
+    radial-gradient(circle at 92% 82%,rgba(255,255,255,.75) 0 1.8px,transparent 2.8px),
+    radial-gradient(circle at 20% 40%,rgba(255,255,255,.65) 0 1.1px,transparent 2px),
+    radial-gradient(circle at 64% 24%,rgba(255,255,255,.7) 0 1.2px,transparent 2px),
+    radial-gradient(circle at 44% 88%,rgba(255,255,255,.65) 0 1.1px,transparent 2px);
+  background-size:420px 420px,420px 420px,420px 420px,300px 300px,300px 300px,300px 300px,200px 200px,200px 200px,200px 200px;
+  background-repeat:repeat;
+  animation:navSnow 20s linear infinite;
+}
+@keyframes navSnow{
+  to{background-position:0 420px,0 420px,0 420px,0 300px,0 300px,0 300px,0 200px,0 200px,0 200px}
+}
+/* el CTA ya usa ::after solo para chispas; con nieve las chispas van en el panel, así que no choca */
+.navidad body:not(.hero-in-view) .hero::after{animation-play-state:paused}
+
+/* ── Luces del panel final y de la franja de cifras: acentos rojo/verde ── */
+.navidad .final-cta .btn--primary::after{background:linear-gradient(110deg,transparent 35%,rgba(200,16,46,.4) 50%,transparent 65%)}
+.navidad .trust-item,
+.navidad .step-card{border-color:rgba(232,184,74,.3)}
+
+@media (max-width:540px){
+  .nav-pill{font-size:.7rem;padding:7px 16px;letter-spacing:.14em}
+}
+@media (prefers-reduced-motion:reduce){
+  .navidad .hero::after,.navidad .section--cta::after{animation:none}
+  .nav-pill,.nav-pill span{animation:none}
+}

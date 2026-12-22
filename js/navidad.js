@@ -1,5 +1,5 @@
 /* Versión navideña del sitio.
-   Se enciende sola del 1 de diciembre al 6 de enero (hora de Chile) y se apaga sola después.
+   Se enciende sola el 1 de diciembre y se apaga sola el 1 de enero (hora de Chile): el sitio vuelve a la normalidad.
    Para probarla o forzarla: añade ?navidad=1 a la dirección (y ?navidad=0 para verla apagada). */
 (function () {
   var root = document.documentElement;
@@ -23,11 +23,17 @@
     } catch (e) {
       var d = new Date(); month = d.getMonth() + 1; day = d.getDate();
     }
-    on = month === 12 || (month === 1 && day <= 6);
+    on = month === 12;
   }
   if (!on) return;
 
   root.classList.add('navidad');
+
+  // Decoración extra (esferas, luces, cuenta regresiva, fuegos artificiales…): solo se descarga con la versión navideña encendida
+  var ex = document.createElement('script');
+  ex.src = 'js/navidad-decor.js?v=20261224';
+  ex.defer = true;
+  document.head.appendChild(ex);
 
   function textos() {
     // Pantalla de bienvenida

@@ -1981,10 +1981,9 @@ body.hero-in-view .wa-float{opacity:0;visibility:hidden;transform:scale(.7);poin
   .search-field input,.form-field input,.form-field select,.form-field textarea,.fulfillment-detail select,.fulfillment-detail input[type="text"],.notes-field textarea{font-size:16px}
 }
 
-/* ═══ RENDIMIENTO: las secciones largas bajo el pliegue no se pintan hasta que se acercan a la pantalla ═══
-   'auto' en contain-intrinsic-size recuerda la altura real una vez renderizada (el scroll no salta). La carta queda fuera a propósito: sus categorías se enlazan por ancla. */
+/* ═══ RENDIMIENTO: el cierre y el pie (los últimos bloques) no se pintan hasta que se acercan a la pantalla ═══
+   Solo los últimos: ningún enlace de ancla apunta más abajo, así que no pueden desplazar el destino de #carta, #reservas, etc.
+   (con content-visibility en secciones intermedias, los saltos de la navegación caían ~1300 px antes de la sección). */
 @supports (content-visibility:auto){
-  .section--antojos,.section--custom,.section--reservations,.section--local,.section--gallery,.section--steps,.section--location,.section--hours,.section--cta,.site-footer{
-    content-visibility:auto;contain-intrinsic-size:auto 900px;
-  }
+  .section--cta,.site-footer{content-visibility:auto;contain-intrinsic-size:auto 700px}
 }

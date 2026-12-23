@@ -702,6 +702,9 @@ body.cursor-visible .cursor{opacity:1}
   transition:border-color .2s,box-shadow .2s;
 }
 .form-field input,.form-field select{min-height:48px}
+/* El selector no corta su texto en pantallas muy angostas (320 px): menos relleno lateral y flecha del sistema */
+.form-field select{padding-right:8px;text-overflow:ellipsis}
+@media (max-width:360px){.form-field select{padding-left:10px}}
 .form-field textarea{min-height:96px;resize:vertical;line-height:1.5}
 .form-field input::placeholder,.form-field textarea::placeholder{color:var(--cream-muted)}
 .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,154,91,.12)}

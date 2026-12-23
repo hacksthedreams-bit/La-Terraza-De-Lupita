@@ -612,7 +612,7 @@
     html += '</select>';
     html += '<p class="delivery-cost-note">El costo del despacho no está incluido: el restaurante lo confirma por WhatsApp según tu sector.</p>';
     html += '<label for="dz-address">Dirección exacta (calle, número, referencia)</label>';
-    html += '<input type="text" id="dz-address" maxlength="140" placeholder="Ej.: Los Aromos 123, casa azul" value="' + escHtml(deliveryAddress) + '">';
+    html += '<input type="text" id="dz-address" maxlength="140" autocomplete="street-address" enterkeyhint="done" placeholder="Ej.: Los Aromos 123, casa azul" value="' + escHtml(deliveryAddress) + '">';
     html += '</div>';
     html += '<div class="fulfillment-detail table-select' + (fulfillment === 'mesa' ? ' show' : '') + '" id="table-select">';
     html += '<label for="table-dropdown">Número de mesa</label><select id="table-dropdown"><option value="">Selecciona tu mesa</option>';
@@ -624,7 +624,7 @@
 
     // Notes
     html += '<div class="notes-field"><label for="cart-notes">Observaciones opcionales</label>';
-    html += '<textarea id="cart-notes" placeholder="Ej.: sin cebolla, llamar al llegar..." maxlength="400">' + escHtml(cartNotes) + '</textarea></div>';
+    html += '<textarea id="cart-notes" autocomplete="off" placeholder="Ej.: sin cebolla, llamar al llegar..." maxlength="400">' + escHtml(cartNotes) + '</textarea></div>';
 
     // Totals
     var subtotal = cartTotal();

@@ -68,24 +68,28 @@
    Tres capas con tamaño y velocidad distintos (copos lejanos pequeños y lentos, cercanos más rápidos). */
 .navidad .hero::after,
 .navidad .section--cta::after{
-  content:'';position:absolute;inset:0;z-index:3;pointer-events:none;
+  content:'';position:absolute;left:0;right:0;top:-600px;bottom:0;height:auto;width:auto;z-index:3;pointer-events:none;
   background-image:
     radial-gradient(circle at 12% 18%,rgba(255,255,255,.9) 0 2.4px,transparent 3.6px),
     radial-gradient(circle at 58% 64%,rgba(255,255,255,.85) 0 2.2px,transparent 3.4px),
     radial-gradient(circle at 86% 36%,rgba(255,255,255,.9) 0 2.6px,transparent 3.8px),
+    radial-gradient(circle at 36% 90%,rgba(255,255,255,.8) 0 2.3px,transparent 3.5px),
+    radial-gradient(circle at 74% 8%,rgba(255,255,255,.85) 0 2.2px,transparent 3.4px),
+    radial-gradient(circle at 4% 56%,rgba(255,255,255,.8) 0 2.4px,transparent 3.6px),
     radial-gradient(circle at 30% 70%,rgba(255,255,255,.75) 0 1.7px,transparent 2.8px),
     radial-gradient(circle at 72% 12%,rgba(255,255,255,.8) 0 1.6px,transparent 2.6px),
     radial-gradient(circle at 92% 82%,rgba(255,255,255,.75) 0 1.8px,transparent 2.8px),
     radial-gradient(circle at 20% 40%,rgba(255,255,255,.65) 0 1.1px,transparent 2px),
     radial-gradient(circle at 64% 24%,rgba(255,255,255,.7) 0 1.2px,transparent 2px),
     radial-gradient(circle at 44% 88%,rgba(255,255,255,.65) 0 1.1px,transparent 2px);
-  background-size:420px 420px,420px 420px,420px 420px,300px 300px,300px 300px,300px 300px,200px 200px,200px 200px,200px 200px;
+  background-size:600px 600px,600px 600px,600px 600px,600px 600px,600px 600px,600px 600px,300px 300px,300px 300px,300px 300px,200px 200px,200px 200px,200px 200px;
   background-repeat:repeat;
-  animation:navSnow 20s linear infinite;
+  will-change:transform;
+  animation:navSnow 40s linear infinite;
 }
-@keyframes navSnow{
-  to{background-position:0 420px,0 420px,0 420px,0 300px,0 300px,0 300px,0 200px,0 200px,0 200px}
-}
+/* La nieve cae moviendo la capa entera (transform, en el compositor) en vez de animar background-position (repintaba toda la portada en cada fotograma).
+   600 px es múltiplo de los tres tamaños de mosaico (600, 300, 200): el bucle no se nota. */
+@keyframes navSnow{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,600px,0)}}
 /* el CTA ya usa ::after solo para chispas; con nieve las chispas van en el panel, así que no choca */
 .navidad body:not(.hero-in-view) .hero::after{animation-play-state:paused}
 
@@ -148,22 +152,24 @@
 /* Cuenta regresiva */
 .nv-count{position:relative;z-index:6;padding:14px 16px;background:linear-gradient(90deg,#4a0a16,#13301f 50%,#4a0a16);border-block:1px solid rgba(232,184,74,.55);overflow:hidden;
   box-shadow:0 0 26px rgba(232,184,74,.12) inset}
-.nv-count::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,236,170,.16) 50%,transparent 65%);background-size:250% 100%;animation:nvShine 6s linear infinite;pointer-events:none}
+.nv-count::before{content:'';position:absolute;top:0;bottom:0;left:0;width:250%;background:linear-gradient(110deg,transparent 35%,rgba(255,236,170,.16) 50%,transparent 65%);animation:nvShineT 6s linear infinite;will-change:transform;pointer-events:none}
+@keyframes nvShineT{from{transform:translate3d(-90%,0,0)}to{transform:translate3d(90%,0,0)}}
 @keyframes nvShine{from{background-position:150% 0}to{background-position:-150% 0}}
 .nv-count__in{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 26px;max-width:960px;margin:0 auto}
 .nv-count__chip{display:flex;align-items:center;gap:10px;color:#f7e6b4}
 .nv-count__ico{font-size:1.5rem;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
-.nv-count__lab{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#e8b84a}
+.nv-count__lab{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#e8b84a}
 .nv-count__val{font-family:var(--font-display);font-size:clamp(1.02rem,3.4vw,1.4rem);font-weight:800;color:#fff7dc;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(232,184,74,.55)}
 .nv-count__sep{width:1px;height:28px;background:linear-gradient(transparent,rgba(232,184,74,.7),transparent)}
-@media (max-width:620px){.nv-count__sep{display:none}.nv-count__chip{gap:8px}.nv-count__lab{font-size:.64rem}}
+@media (max-width:620px){.nv-count__sep{display:none}.nv-count__chip{gap:8px}.nv-count__lab{font-size:.72rem}}
 
 /* Fuegos artificiales y nieve */
 .nv-fw{position:absolute;inset:0;z-index:3;pointer-events:none}
 .nv-flakes{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
-.nv-flakes span{position:absolute;top:-30px;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.7);animation-name:nvFall,nvSway;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate;will-change:transform}
-@keyframes nvFall{to{top:105%}}
-@keyframes nvSway{from{margin-left:calc(var(--sw,24px) * -1)}to{margin-left:var(--sw,24px)}}
+.nv-flakes span{position:absolute;top:0;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.7);animation-name:nvFall,nvSway;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate;will-change:transform,translate}
+/* Solo transform/translate (los dos corren en el compositor): antes animaban top y margin-left, que recalculan el layout en cada fotograma */
+@keyframes nvFall{from{transform:translate3d(0,-40px,0)}to{transform:translate3d(0,calc(100vh + 40px),0)}}
+@keyframes nvSway{from{translate:calc(var(--sw,24px) * -1) 0}to{translate:var(--sw,24px) 0}}
 .navidad .hero::after{z-index:2}
 
 /* Cinta de palabras y títulos con adornos */
@@ -179,7 +185,7 @@
 .nv-wish::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,236,170,.22) 50%,transparent 65%);background-size:250% 100%;animation:nvShine 5s linear infinite;pointer-events:none}
 .nv-wish__ico{position:relative;font-size:1.7rem;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
 .nv-wish__txt{position:relative;display:flex;flex-direction:column;line-height:1.15;text-align:center}
-.nv-wish__txt small{font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e8b84a}
+.nv-wish__txt small{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e8b84a}
 .nv-wish__txt strong{font-family:var(--font-display);font-size:1.12rem;font-weight:800;color:#fff7dc;text-shadow:0 0 14px rgba(232,184,74,.5)}
 .nv-wish__txt em{font-style:normal;color:#ffd35a;font-size:1.3em;letter-spacing:.04em}
 .navidad .site-footer{background:linear-gradient(180deg,#1b0d10,#130f0c 35%,var(--bg) 70%)}

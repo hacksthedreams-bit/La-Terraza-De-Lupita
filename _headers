@@ -8,18 +8,19 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; media-src 'self'; manifest-src 'self'; upgrade-insecure-requests
 
-# Código: se revalida en cada visita (el ?v= de index.html fuerza el cambio)
+# index.html se revalida siempre; CSS y JS llevan ?v= en el HTML (se sube la versión en cada cambio),
+# así que pueden quedar 1 h en caché y renovarse en segundo plano sin bloquear la carga.
 /index.html
   Cache-Control: no-cache, must-revalidate
 /css/*
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /js/*
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
-# Fotos de platos y portada: 1 hora (si se reemplaza una foto, se ve el cambio en menos de 1 h).
+# Fotos de platos y portada: 7 días + renovación en segundo plano (si se reemplaza una foto con el mismo nombre, puede tardar en verse; lo normal es subir una con nombre nuevo).
 # Las reglas NO deben solaparse: Cloudflare une los valores si dos reglas coinciden con una ruta.
 /assets/img/*
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 # Adornos, marcos, marca e íconos (casi nunca cambian): 30 días
 /assets/brand/*
